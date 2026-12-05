@@ -5,15 +5,12 @@ import java.util.Map;
 
 public class Grafo {
 
-    // Mapa que guarda: Nodo -> Lista de nodos vecinos
     private final Map<String, List<String>> adyacencia = new LinkedHashMap<>();
 
-    // Agrega un nuevo nodo si aún no existe
     public void agregarNodo(String nodo) {
         adyacencia.putIfAbsent(nodo, new ArrayList<>());
     }
 
-    // Conecta dos nodos (grafo no dirigido: conexión en ambos sentidos)
     public void conectar(String origen, String destino) {
         agregarNodo(origen);
         agregarNodo(destino);
@@ -26,7 +23,6 @@ public class Grafo {
         }
     }
 
-    // Imprime las conexiones de cada nodo
     public void mostrarConexiones() {
         System.out.println("=== Lista de Adyacencia ===");
         for (Map.Entry<String, List<String>> entrada : adyacencia.entrySet()) {
@@ -34,7 +30,6 @@ public class Grafo {
         }
     }
 
-    // Muestra una vista visual sencilla del grafo en consola
     public void mostrarVistaVisual() {
         System.out.println("\n=== Vista Visual ===");
         for (String nodo : adyacencia.keySet()) {
@@ -55,8 +50,7 @@ public class Grafo {
         grafo.conectar("A", "C");
         grafo.conectar("B", "D");
         grafo.conectar("C", "D");
-        grafo.agregarNodo("E"); // Nodo aislado para ver cómo luce sin aristas
-
+        grafo.agregarNodo("E"); 
         grafo.mostrarConexiones();
         grafo.mostrarVistaVisual();
     }
